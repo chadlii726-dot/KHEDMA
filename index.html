@@ -1,7 +1,22 @@
 
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head>
+<script type="module">
+  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+  const SUPABASE_URL = 'ضع https://agcugqwtdnfqjphylbzr.supabase.co/rest/v1/ هنا';
+  const SUPABASE_KEY = 'ضع sb_publishable_veNDM-06VPy-hx7l2BHRdQ__NtjSn2z هنا';
+
+  const supabase = createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  window.supabaseClient = supabase;
+
+  console.log('KHEDMA connected to Supabase!');
+</script>
+  <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#1687F8">
