@@ -85,6 +85,119 @@
     </section>
   </main>
   <footer>KHEDMA © 2026</footer>
+<section id="khedma-auth" style="max-width:420px;margin:30px auto;padding:22px;background:#eaf4ff;border-radius:16px;font-family:Arial;color:#123;">
+  <h2 style="text-align:center;color:#0878df;">KHEDMA</h2>
+  <h3 style="text-align:center;">إنشاء حساب أو تسجيل الدخول</h3>
+
+  <input id="kd-name" placeholder="الاسم الكامل" style="width:100%;padding:12px;margin:7px 0;box-sizing:border-box;">
+  <input id="kd-phone" placeholder="رقم الهاتف" style="width:100%;padding:12px;margin:7px 0;box-sizing:border-box;">
+
+  <select id="kd-type" style="width:100%;padding:12px;margin:7px 0;">
+    <option value="باحث عن عمل">باحث عن عمل</option>
+    <option value="مقدم خدمات">مقدم خدمات</option>
+    <option value="شركة أو مصنع">شركة أو مصنع</option>
+  </select>
+
+  <input id="kd-email" type="email" placeholder="البريد الإلكتروني" style="width:100%;padding:12px;margin:7px 0;box-sizing:border-box;">
+  <input id="kd-password" type="password" placeholder="كلمة المرور" style="width:100%;padding:12px;margin:7px 0;box-sizing:border-box;">
+
+  <button id="kd-signup" style="width:100%;padding:13px;margin-top:10px;background:#0878df;color:white;border:0;border-radius:8px;">إنشاء حساب جديد</button>
+
+  <button id="kd-login" style="width:100%;padding:13px;margin-top:10px;background:#0755a5;color:white;border:0;border-radius:8px;">تسجيل الدخول</button>
+
+  <button id="kd-logout" style="width:100%;padding:13px;margin-top:10px;background:#555;color:white;border:0;border-radius:8px;">تسجيل الخروج</button>
+
+  <p id="kd-message" style="text-align:center;font-weight:bold;"></p>
+</section>
+
+<script type="module">
+const supabase = window.supabaseClient;
+
+const message = document.getElementById('kd-message');
+
+async function saveProfile(user) {
+  const { error } = await supabase.from('profile').upsert({
+    id: user.id,
+    full_name: user.user_metadata.full_name || '',
+    email: user.email,
+    account_type: user.user_metadata.account_type || '',
+    phone: user.user_metadata.phone || '',
+    created_at: new Date().toISOString()
+  });
+
+  if (error) throw error;
+}
+
+document.getElementById('kd-signup').onclick = async () => {
+  try {
+    if (!supabase) throw new Error('الاتصال بقاعدة البيانات غير جاهز');
+
+    const name = document.getElementById('kd-name').value.trim();
+    const phone = document.getElementById('kd-phone').value.trim();
+    const type = document.getElementById('kd-type').value;
+    const email = document.getElementById('kd-email').value.trim();
+    const password = document.getElementById('kd-password').value;
+
+    if (!name || !email || password.length < 6) {
+      throw new Error('أدخل الاسم والبريد وكلمة مرور من 6 أحرف على الأقل');
+    }
+
+    message.textContent = 'جارٍ إنشاء الحساب...';
+
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          full_name: name,
+          phone,
+          account_type: type
+        }
+      }
+    });
+
+    if (error) throw error;
+
+    if (data.session && data.user) {
+      await saveProfile(data.user);
+      message.textContent = 'تم إنشاء حسابك بنجاح!';
+    } else {
+      message.textContent = 'تحقق من بريدك الإلكتروني لتأكيد الحساب، ثم سجّل الدخول.';
+    }
+  } catch (error) {
+    message.textContent = error.message;
+  }
+};
+
+document.getElementById('kd-login').onclick = async () => {
+  try {
+    if (!supabase) throw new Error('الاتصال بقاعدة البيانات غير جاهز');
+
+    const email = document.getElementById('kd-email').value.trim();
+    const password = document.getElementById('kd-password').value;
+
+    message.textContent = 'جارٍ تسجيل الدخول...';
+
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    await saveProfile(data.user);
+    message.textContent = 'أهلاً بك في KHEDMA!';
+  } catch (error) {
+    message.textContent = error.message;
+  }
+};
+
+document.getElementById('kd-logout').onclick = async () => {
+  const { error } = await supabase.auth.signOut();
+  message.textContent = error ? error.message : 'تم تسجيل الخروج.';
+};
+</script>
+
 </body>
  
 <script type="module">
