@@ -71,4 +71,22 @@
   </main>
   <footer>KHEDMA © 2026</footer>
 </body>
+ 
+<script type="module">
+  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+  const SUPABASE_URL = 'ضع https://agcugqwtdnfqjphylbzr.supabase.co/rest/v1/ الذي نسخته هنا';
+
+  const SUPABASE_KEY = 'ضع sb_publishable_veNDM-06VPy-hx7l2BHRdQ__NtjSn2z Key الذي نسخته هنا';
+
+  const supabase = createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  window.supabaseClient = supabase;
+
+  console.log('KHEDMA connected to Supabase!');
+</script>
+ 
 </html>
