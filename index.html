@@ -296,7 +296,8 @@ document.getElementById('logout').onclick=async()=>{
  showMessage('تم تسجيل الخروج');
 };
 
-async function initialize(){
+
+ async function initialize(){
  try{
  const {data,error}=await db.auth.getSession();
  if(error)throw error;
@@ -309,8 +310,7 @@ async function initialize(){
  }catch(e){
  showMessage('خطأ في الاتصال: '+e.message);
  }
-}
-
+ }
 initialize();
 </script>
 </body>
