@@ -86,16 +86,15 @@ nav button{flex:1;min-width:90px}
 
 <script>
 const SUPABASE_URL =
- ''https://agcugqwtdnfqjphylbzr.supabase.co';
+  'https://agcugqwtdnfqjphylbzr.supabase.co';
 
 const SUPABASE_KEY =
-sb_publishable_veNDM-06VPy-hx7l2BHRdQ__NtjSn2z
+  sb_publishable_veNDM-06VPy-hx7l2BHRdQ__NtjSn2z
 
 const db = window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_KEY
+  SUPABASE_URL,
+  SUPABASE_KEY
 );
-
 const message = document.getElementById('message');
 let currentUser = null;
 
