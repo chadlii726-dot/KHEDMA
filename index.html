@@ -1,321 +1,318 @@
 
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<script type="module">
-  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-
-  const SUPABASE_URL = 'ضع https://agcugqwtdnfqjphylbzr.supabase.co/rest/v1/ هنا';
-  const SUPABASE_KEY = 'ضع sb_publishable_veNDM-06VPy-hx7l2BHRdQ__NtjSn2z هنا';
-
-  const supabase = createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
-
-  window.supabaseClient = supabase;
-
-  console.log('KHEDMA connected to Supabase!');
-</script>
-  <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#1687F8">
-  <title>KHEDMA | خدمتي</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #EAF6FF;
-      color: #17324D;
-    }
-    header {
-      background: linear-gradient(120deg,#1687F8,#36C5FF);
-      color: white;
-      padding: 35px 20px;
-      border-radius: 0 0 28px 28px;
-      text-align: center;
-    }
-    header h1 { font-size: 36px; margin: 0 0 8px; }
-    header p { margin: 0; }
-    main { max-width: 650px; margin: auto; padding: 20px; }
-    .welcome {
-      background: white;
-      padding: 22px;
-      border-radius: 18px;
-      margin-top: 20px;
-      text-align: center;
-      box-shadow: 0 4px 18px #1687F822;
-    }
-    .welcome h2 { color: #1687F8; }
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 20px;
-    }
-    .item {
-      background: white;
-      border: 1px solid #D7EDFF;
-      border-radius: 16px;
-      padding: 20px 10px;
-      text-align: center;
-      font-size: 17px;
-      font-weight: bold;
-    }
-    .item span { display: block; font-size: 30px; margin-bottom: 10px; }
-    footer { text-align: center; padding: 25px; color: #66829B; }
-  </style>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KHEDMA - خدمتك تبدأ هنا</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f0f6ff;color:#172b4d;font-family:Arial,sans-serif}
+header{background:#0878d1;color:white;padding:18px;text-align:center}
+.logo{font-size:29px;font-weight:bold;letter-spacing:1px}
+header p{margin:7px}
+main{max-width:650px;margin:auto;padding:15px}
+.card{background:white;padding:18px;border-radius:14px;margin:14px 0;box-shadow:0 3px 12px #0000000c}
+h2{color:#0878d1}
+input,select,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #ccd7e5;border-radius:8px;font-size:16px}
+button{border:0;border-radius:9px;padding:13px;background:#0878d1;color:white;font-size:16px;cursor:pointer;margin:5px 0;width:100%}
+.secondary{background:#15569a}
+.gray{background:#555}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{flex:1;min-width:90px}
+.hidden{display:none}
+#message{padding:12px;color:#15569a;font-weight:bold}
+.product{border:1px solid #e1e8f0;padding:12px;border-radius:10px;margin:12px 0}
+.product img{width:100%;max-height:240px;object-fit:cover;border-radius:8px}
+.small{font-size:13px;color:#64748b}
+</style>
 </head>
 <body>
-  <header>
-    <h1>KHEDMA</h1>
-    <p>خدمتي، فرصتك، مستقبلك</p>
-  </header>
-  <main>
-    <section class="welcome">
-      <h2>مرحباً بك في خدمتي</h2>
-      <p>منصة تجمع أصحاب العمل والباحثين عن عمل ومقدمي الخدمات في الجزائر.</p>
-    </section>
-    <section class="grid">
-      <div class="item"><span>👤</span>باحث عن عمل</div>
-      <div class="item"><span>🛠️</span>مقدم خدمات</div>
-      <div class="item"><span>🏢</span>شركة أو مصنع</div>
-      <div class="item"><span>📋</span>طلب خدمة</div>
-    </section>
-  </main>
-  <footer>KHEDMA © 2026</footer>
-<section id="khedma-auth" style="max-width:420px;margin:30px auto;padding:22px;background:#eaf4ff;border-radius:16px;font-family:Arial;color:#123;">
-  <h2 style="text-align:center;color:#0878df;">KHEDMA</h2>
-  <h3 style="text-align:center;">إنشاء حساب أو تسجيل الدخول</h3>
+<header>
+<div class="logo">KHEDMA</div>
+<p>كل الخدمات والمنتجات في مكان واحد</p>
+</header>
 
-  <input id="kd-name" placeholder="الاسم الكامل" style="width:100%;padding:12px;margin:7px 0;box-sizing:border-box;">
-  <input id="kd-phone" placeholder="رقم الهاتف" style="width:100%;padding:12px;margin:7px 0;box-sizing:border-box;">
+<main>
+<div id="message">جاري الاتصال بقاعدة البيانات...</div>
 
-  <select id="kd-type" style="width:100%;padding:12px;margin:7px 0;">
-    <option value="باحث عن عمل">باحث عن عمل</option>
-    <option value="مقدم خدمات">مقدم خدمات</option>
-    <option value="شركة أو مصنع">شركة أو مصنع</option>
-  </select>
-
-  <input id="kd-email" type="email" placeholder="البريد الإلكتروني" style="width:100%;padding:12px;margin:7px 0;box-sizing:border-box;">
-  <input id="kd-password" type="password" placeholder="كلمة المرور" style="width:100%;padding:12px;margin:7px 0;box-sizing:border-box;">
-
-  <button id="kd-signup" style="width:100%;padding:13px;margin-top:10px;background:#0878df;color:white;border:0;border-radius:8px;">إنشاء حساب جديد</button>
-
-  <button id="kd-login" style="width:100%;padding:13px;margin-top:10px;background:#0755a5;color:white;border:0;border-radius:8px;">تسجيل الدخول</button>
-
-  <button id="kd-logout" style="width:100%;padding:13px;margin-top:10px;background:#555;color:white;border:0;border-radius:8px;">تسجيل الخروج</button>
-
-  <p id="kd-message" style="text-align:center;font-weight:bold;"></p>
+<section id="auth" class="card">
+<h2>إنشاء حساب أو تسجيل الدخول</h2>
+<input id="name" placeholder="الاسم الكامل">
+<input id="phone" placeholder="رقم الهاتف">
+<select id="type">
+<option value="individual">فرد</option>
+<option value="company">شركة أو مصنع</option>
+<option value="worker">مقدم خدمات</option>
+</select>
+<input id="wilaya" placeholder="الولاية">
+<input id="city" placeholder="المدينة">
+<input id="email" type="email" placeholder="البريد الإلكتروني">
+<input id="password" type="password" placeholder="كلمة المرور">
+<button id="signup">إنشاء حساب جديد</button>
+<button id="login" class="secondary">تسجيل الدخول</button>
 </section>
 
-<script type="module">
-const supabase = window.supabaseClient;
+<section id="dashboard" class="hidden">
+<div class="card">
+<h2 id="welcome">مرحباً بك في KHEDMA</h2>
+<nav>
+<button onclick="showPage('home')">الرئيسية</button>
+<button onclick="showPage('products')">المنتجات</button>
+<button onclick="showPage('profile')">حسابي</button>
+<button class="gray" id="logout">خروج</button>
+</nav>
+</div>
 
-const message = document.getElementById('kd-message');
+<div id="home" class="card">
+<h2>مرحباً بك!</h2>
+<p>اكتشف الخدمات والمنتجات والشركات من مكان واحد.</p>
+<button onclick="showPage('products')">استكشف المنتجات</button>
+</div>
 
-async function saveProfile(user) {
-  const { error } = await supabase.from('profile').upsert({
-    id: user.id,
-    full_name: user.user_metadata.full_name || '',
-    email: user.email,
-    account_type: user.user_metadata.account_type || '',
-    phone: user.user_metadata.phone || '',
-    created_at: new Date().toISOString()
-  });
+<div id="products" class="card hidden">
+<h2>منتجات الشركات والمصانع</h2>
+<button onclick="loadProducts()">تحديث المنتجات</button>
+<div id="productList">جاري تحميل المنتجات...</div>
+</div>
 
-  if (error) throw error;
-}
-
-document.getElementById('kd-signup').onclick = async () => {
-  try {
-    if (!supabase) throw new Error('الاتصال بقاعدة البيانات غير جاهز');
-
-    const name = document.getElementById('kd-name').value.trim();
-    const phone = document.getElementById('kd-phone').value.trim();
-    const type = document.getElementById('kd-type').value;
-    const email = document.getElementById('kd-email').value.trim();
-    const password = document.getElementById('kd-password').value;
-
-    if (!name || !email || password.length < 6) {
-      throw new Error('أدخل الاسم والبريد وكلمة مرور من 6 أحرف على الأقل');
-    }
-
-    message.textContent = 'جارٍ إنشاء الحساب...';
-
-    const { data, error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        data: {
-          full_name: name,
-          phone,
-          account_type: type
-        }
-      }
-    });
-
-    if (error) throw error;
-
-    if (data.session && data.user) {
-      await saveProfile(data.user);
-      message.textContent = 'تم إنشاء حسابك بنجاح!';
-    } else {
-      message.textContent = 'تحقق من بريدك الإلكتروني لتأكيد الحساب، ثم سجّل الدخول.';
-    }
-  } catch (error) {
-    message.textContent = error.message;
-  }
-};
-
-document.getElementById('kd-login').onclick = async () => {
-  try {
-    if (!supabase) throw new Error('الاتصال بقاعدة البيانات غير جاهز');
-
-    const email = document.getElementById('kd-email').value.trim();
-    const password = document.getElementById('kd-password').value;
-
-    message.textContent = 'جارٍ تسجيل الدخول...';
-
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email,
-      password
-    });
-
-    if (error) throw error;
-
-    await saveProfile(data.user);
-    message.textContent = 'أهلاً بك في KHEDMA!';
-  } catch (error) {
-    message.textContent = error.message;
-  }
-};
-
-document.getElementById('kd-logout').onclick = async () => {
-  const { error } = await supabase.auth.signOut();
-  message.textContent = error ? error.message : 'تم تسجيل الخروج.';
-};
-</script>
-
-<section id="khedma-auth" style="max-width:420px;margin:30px auto;padding:22px;background:#eaf4ff;border-radius:16px;font-family:Arial;color:#123;">
-  <h2 style="text-align:center;color:#0878df;">KHEDMA</h2>
-  <h3 style="text-align:center;">إنشاء حساب أو تسجيل الدخول</h3>
-
-  <input id="kd-name" placeholder="الاسم الكامل" style="width:100%;padding:12px;margin:7px 0;box-sizing:border-box;">
-  <input id="kd-phone" placeholder="رقم الهاتف" style="width:100%;padding:12px;margin:7px 0;box-sizing:border-box;">
-
-  <select id="kd-type" style="width:100%;padding:12px;margin:7px 0;">
-    <option value="باحث عن عمل">باحث عن عمل</option>
-    <option value="مقدم خدمات">مقدم خدمات</option>
-    <option value="شركة أو مصنع">شركة أو مصنع</option>
-  </select>
-
-  <input id="kd-email" type="email" placeholder="البريد الإلكتروني" style="width:100%;padding:12px;margin:7px 0;box-sizing:border-box;">
-  <input id="kd-password" type="password" placeholder="كلمة المرور" style="width:100%;padding:12px;margin:7px 0;box-sizing:border-box;">
-
-  <button id="kd-signup" style="width:100%;padding:13px;margin-top:10px;background:#0878df;color:white;border:0;border-radius:8px;">إنشاء حساب جديد</button>
-  <button id="kd-login" style="width:100%;padding:13px;margin-top:10px;background:#0755a5;color:white;border:0;border-radius:8px;">تسجيل الدخول</button>
-  <button id="kd-logout" style="width:100%;padding:13px;margin-top:10px;background:#555;color:white;border:0;border-radius:8px;">تسجيل الخروج</button>
-
-  <p id="kd-message" style="text-align:center;font-weight:bold;"></p>
+<div id="profile" class="card hidden">
+<h2>ملفي الشخصي</h2>
+<p id="profileInfo"></p>
+</div>
 </section>
+</main>
 
-<script type="module">
-const supabase = window.supabaseClient;
-const message = document.getElementById('kd-message');
+<script>
+const SUPABASE_URL =
+'https://agcugqwtdnfqjphylbzr.supabase.co';
 
-async function saveProfile(user) {
-  const { error } = await supabase.from('profile').upsert({
-    id: user.id,
-    full_name: user.user_metadata?.full_name || '',
-    email: user.email,
-    account_type: user.user_metadata?.account_type || '',
-    phone: user.user_metadata?.phone || ''
-  });
-  if (error) throw error;
+const SUPABASE_KEY =
+sb_publishable_veNDM-06VPy-hx7l2BHRdQ__NtjSn2z
+
+const db = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+const message = document.getElementById('message');
+let currentUser = null;
+
+function showMessage(text){
+ message.textContent = text;
 }
 
-document.getElementById('kd-signup').onclick = async () => {
-  try {
-    if (!supabase) throw new Error('الاتصال بقاعدة البيانات غير جاهز');
+function showPage(page){
+ ['home','products','profile'].forEach(id=>{
+ document.getElementById(id).classList.add('hidden');
+ });
+ document.getElementById(page).classList.remove('hidden');
+ if(page==='products') loadProducts();
+ if(page==='profile') loadProfile();
+}
 
-    const name = document.getElementById('kd-name').value.trim();
-    const phone = document.getElementById('kd-phone').value.trim();
-    const type = document.getElementById('kd-type').value;
-    const email = document.getElementById('kd-email').value.trim();
-    const password = document.getElementById('kd-password').value;
+async function saveProfile(user){
+ const metadata = user.user_metadata || {};
 
-    if (!name || !email || password.length < 6)
-      throw new Error('أدخل الاسم والبريد وكلمة مرور من 6 أحرف على الأقل');
+ const profile = {
+ id:user.id,
+ full_name:metadata.full_name || '',
+ phone:metadata.phone || '',
+ account_type:metadata.account_type || 'individual',
+ wilaya:metadata.wilaya || '',
+ city:metadata.city || ''
+ };
 
-    message.textContent = 'جارٍ إنشاء الحساب...';
+ const {error}=await db.from('profiles').upsert(
+ profile,{onConflict:'id'}
+ );
 
-    const { data, error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: { data: { full_name: name, phone, account_type: type } }
-    });
+ if(error) throw error;
+}
 
-    if (error) throw error;
+document.getElementById('signup').onclick=async()=>{
+ try{
+ const name=document.getElementById('name').value.trim();
+ const phone=document.getElementById('phone').value.trim();
+ const type=document.getElementById('type').value;
+ const wilaya=document.getElementById('wilaya').value.trim();
+ const city=document.getElementById('city').value.trim();
+ const email=document.getElementById('email').value.trim();
+ const password=document.getElementById('password').value;
 
-    if (data.session && data.user) {
-      await saveProfile(data.user);
-      message.textContent = 'تم إنشاء الحساب بنجاح!';
-    } else {
-      message.textContent = 'تحقق من بريدك الإلكتروني لتأكيد الحساب ثم سجّل الدخول.';
-    }
-  } catch (error) {
-    message.textContent = error.message;
-  }
+ if(!name||!email||!password){
+ throw new Error('أكمل الاسم والبريد وكلمة المرور');
+ }
+
+ if(password.length<6){
+ throw new Error('كلمة المرور يجب أن تكون 6 أحرف على الأقل');
+ }
+
+ showMessage('جاري إنشاء الحساب...');
+
+ const {data,error}=await db.auth.signUp({
+ email,password,
+ options:{
+ data:{
+ full_name:name,
+ phone,
+ account_type:type,
+ wilaya,
+ city
+ }
+ }
+ });
+
+ if(error) throw error;
+
+ if(data.session){
+ await saveProfile(data.user);
+ currentUser=data.user;
+ showDashboard(data.user);
+ }else{
+ showMessage('تم إنشاء الحساب. تحقق من بريدك الإلكتروني لتأكيد التسجيل.');
+ }
+
+ }catch(e){
+ showMessage('خطأ: '+e.message);
+ }
 };
 
-document.getElementById('kd-login').onclick = async () => {
-  try {
-    if (!supabase) throw new Error('الاتصال بقاعدة البيانات غير جاهز');
+document.getElementById('login').onclick=async()=>{
+ try{
+ const email=document.getElementById('email').value.trim();
+ const password=document.getElementById('password').value;
 
-    const email = document.getElementById('kd-email').value.trim();
-    const password = document.getElementById('kd-password').value;
+ showMessage('جاري تسجيل الدخول...');
 
-    message.textContent = 'جارٍ تسجيل الدخول...';
+ const {data,error}=await db.auth.signInWithPassword({
+ email,password
+ });
 
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error) throw error;
+ if(error) throw error;
 
-    await saveProfile(data.user);
-    message.textContent = 'أهلاً بك في KHEDMA!';
-  } catch (error) {
-    message.textContent = error.message;
-  }
+ currentUser=data.user;
+ showDashboard(data.user);
+
+ }catch(e){
+ showMessage('خطأ: '+e.message);
+ }
 };
 
-document.getElementById('kd-logout').onclick = async () => {
-  try {
-    const { error } = await supabase.auth.signOut();
-    if (error) throw error;
-    message.textContent = 'تم تسجيل الخروج.';
-  } catch (error) {
-    message.textContent = error.message;
-  }
+function showDashboard(user){
+ currentUser=user;
+ document.getElementById('auth').classList.add('hidden');
+ document.getElementById('dashboard').classList.remove('hidden');
+ document.getElementById('welcome').textContent=
+ 'مرحباً '+(user.user_metadata?.full_name || 'بك')+' في KHEDMA';
+ showMessage('تم الاتصال وتسجيل الدخول بنجاح');
+ loadProfile();
+}
+
+async function loadProfile(){
+ if(!currentUser)return;
+
+ const {data,error}=await db.from('profiles')
+ .select('full_name,phone,account_type,wilaya,city')
+ .eq('id',currentUser.id).maybeSingle();
+
+ if(error){
+ document.getElementById('profileInfo').textContent=error.message;
+ return;
+ }
+
+ if(data){
+ document.getElementById('profileInfo').textContent=
+ 'الاسم: '+data.full_name+
+ ' | الهاتف: '+data.phone+
+ ' | نوع الحساب: '+data.account_type+
+ ' | الولاية: '+data.wilaya+
+ ' | المدينة: '+data.city;
+ }
+}
+
+async function loadProducts(){
+ const list=document.getElementById('productList');
+ list.textContent='جاري تحميل المنتجات...';
+
+ const {data,error}=await db.from('products')
+ .select('company_id,title,description,price,price_on_request,image_urls,video_urls,status,created_at')
+ .eq('status','active')
+ .order('created_at',{ascending:false});
+
+ if(error){
+ list.textContent='تعذر تحميل المنتجات: '+error.message;
+ return;
+ }
+
+ if(!data || data.length===0){
+ list.textContent='لا توجد منتجات منشورة حالياً.';
+ return;
+ }
+
+ list.innerHTML='';
+
+ data.forEach(product=>{
+ const item=document.createElement('div');
+ item.className='product';
+
+ const title=document.createElement('h3');
+ title.textContent=product.title || 'منتج';
+ item.appendChild(title);
+
+ const description=document.createElement('p');
+ description.textContent=product.description || '';
+ item.appendChild(description);
+
+ const price=document.createElement('p');
+ price.textContent=product.price_on_request
+ ? 'السعر عند الطلب'
+ : 'السعر: '+(product.price ?? 'غير محدد')+' دج';
+ item.appendChild(price);
+
+ const urls=Array.isArray(product.image_urls)
+ ? product.image_urls
+ : (typeof product.image_urls==='string'
+ ? product.image_urls.split(',') : []);
+
+ urls.filter(Boolean).forEach(url=>{
+ const img=document.createElement('img');
+ img.src=url.trim();
+ img.alt=product.title || 'منتج';
+ item.appendChild(img);
+ });
+
+ list.appendChild(item);
+ });
+}
+
+document.getElementById('logout').onclick=async()=>{
+ const {error}=await db.auth.signOut();
+ if(error){showMessage(error.message);return;}
+
+ currentUser=null;
+ document.getElementById('dashboard').classList.add('hidden');
+ document.getElementById('auth').classList.remove('hidden');
+ showMessage('تم تسجيل الخروج');
 };
+
+async function initialize(){
+ try{
+ const {data,error}=await db.auth.getSession();
+ if(error)throw error;
+
+ if(data.session){
+ showDashboard(data.session.user);
+ }else{
+ showMessage('قاعدة البيانات متصلة. يمكنك إنشاء حساب أو تسجيل الدخول.');
+ }
+ }catch(e){
+ showMessage('خطأ في الاتصال: '+e.message);
+ }
+}
+
+initialize();
 </script>
 </body>
- 
-<script type="module">
-  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-
-  const SUPABASE_URL = 'ضع https://agcugqwtdnfqjphylbzr.supabase.co/rest/v1/ الذي نسخته هنا';
-
-  const SUPABASE_KEY = 'ضع sb_publishable_veNDM-06VPy-hx7l2BHRdQ__NtjSn2z Key الذي نسخته هنا';
-
-  const supabase = createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
-
-  window.supabaseClient = supabase;
-
-  console.log('KHEDMA connected to Supabase!');
-</script>
- 
 </html>
